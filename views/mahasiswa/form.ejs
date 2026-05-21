@@ -1,0 +1,65 @@
+<%- include('../partials/header') %>
+
+<div class="page-header">
+  <div>
+    <h1 class="page-title"> <%= title %></h1>
+    <p class="page-subtitle">Isi formulir di bawah ini</p>
+  </div>
+  <a href="/mahasiswa" class="btn btn-outline">← Kembali</a>
+</div>
+
+<div class="form-card">
+  <form action="<%= action %>" method="POST">
+
+    <div class="form-group">
+      <label for="nrp">NRP</label>
+      <input
+        type="text"
+        id="nrp"
+        name="nrp"
+        class="form-control"
+        value="<%= data.nrp || '' %>"
+        placeholder="Contoh: 23001"
+        required
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="nama">Nama Mahasiswa</label>
+      <input
+        type="text"
+        id="nama"
+        name="nama"
+        class="form-control"
+        value="<%= data.nama || '' %>"
+        placeholder="Contoh: Andi Saputra"
+        required
+      />
+    </div>
+
+    <div class="form-group">
+      <label>Mata Kuliah yang Diambil</label>
+      <div class="checkbox-grid">
+        <% matakuliah.forEach(mk => { %>
+          <label class="checkbox-item">
+            <input
+              type="checkbox"
+              name="mk"
+              value="<%= mk.nama_mk %>"
+              <%= (data.mk && data.mk.includes(mk.nama_mk)) ? 'checked' : '' %>
+            />
+            <span><%= mk.nama_mk %></span>
+          </label>
+        <% }) %>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <a href="/mahasiswa" class="btn btn-outline">Batal</a>
+      <button type="submit" class="btn btn-primary"> Simpan</button>
+    </div>
+
+  </form>
+</div>
+
+<%- include('../partials/footer') %>

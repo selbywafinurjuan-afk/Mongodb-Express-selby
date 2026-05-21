@@ -1,0 +1,63 @@
+<%- include('../partials/header') %>
+
+<div class="page-header">
+  <div>
+    <h1 class="page-title"> Mahasiswa</h1>
+    <p class="page-subtitle"><%= data.length %> mahasiswa terdaftar</p>
+  </div>
+  <a href="/mahasiswa/create" class="btn btn-primary">+ Tambah</a>
+</div>
+
+<% if (success) { %>
+  <div class="alert alert-success"><%= success %></div>
+<% } %>
+
+<% if (data.length === 0) { %>
+  <div class="empty-state">
+    <div class="empty-icon">📭</div>
+    <p>Belum ada data mahasiswa.</p>
+    <a href="/mahasiswa/create" class="btn btn-primary">Tambah Pertama</a>
+  </div>
+<% } else { %>
+  <div class="table-wrap">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>NRP</th>
+          <th>Nama</th>
+          <th>Mata Kuliah</th>
+          <th>Aksi</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% data.forEach(mhs => { %>
+        <tr>
+          <td><span class="badge">#<%= mhs._id %></span></td>
+          <td><code><%= mhs.nrp %></code></td>
+          <td><strong><%= mhs.nama %></strong></td>
+          <td>
+            <% if (mhs.mk && mhs.mk.length > 0) { %>
+              <div class="tag-list">
+                <% mhs.mk.forEach(m => { %>
+                  <span class="tag"><%= m %></span>
+                <% }) %>
+              </div>
+            <% } else { %>
+              <span class="text-muted">—</span>
+            <% } %>
+          </td>
+          <td class="actions">
+            <a href="/mahasiswa/<%= mhs._id %>/edit" class="btn btn-sm btn-edit"> Edit</a>
+            <form action="/mahasiswa/<%= mhs._id %>?_method=DELETE" method="POST" style="display:inline">
+              <button type="submit" class="btn btn-sm btn-danger btn-delete"> Hapus</button>
+            </form>
+          </td>
+        </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+<% } %>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,51 @@
+<%- include('../partials/header') %>
+
+<div class="page-header">
+  <div>
+    <h1 class="page-title"> Dosen</h1>
+    <p class="page-subtitle"><%= data.length %> dosen terdaftar</p>
+  </div>
+  <a href="/dosen/create" class="btn btn-primary">+ Tambah</a>
+</div>
+
+<% if (success) { %>
+  <div class="alert alert-success"><%= success %></div>
+<% } %>
+
+<% if (data.length === 0) { %>
+  <div class="empty-state">
+    <div class="empty-icon">📭</div>
+    <p>Belum ada data dosen.</p>
+    <a href="/dosen/create" class="btn btn-primary">Tambah Pertama</a>
+  </div>
+<% } else { %>
+  <div class="table-wrap">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>NIP</th>
+          <th>Nama Dosen</th>
+          <th>Aksi</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% data.forEach(dsn => { %>
+        <tr>
+          <td><span class="badge">#<%= dsn._id %></span></td>
+          <td><code><%= dsn.nip %></code></td>
+          <td><strong><%= dsn.nama %></strong></td>
+          <td class="actions">
+            <a href="/dosen/<%= dsn._id %>/edit" class="btn btn-sm btn-edit"> Edit</a>
+            <form action="/dosen/<%= dsn._id %>?_method=DELETE" method="POST" style="display:inline">
+              <button type="submit" class="btn btn-sm btn-danger btn-delete"> Hapus</button>
+            </form>
+          </td>
+        </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+<% } %>
+
+<%- include('../partials/footer') %>

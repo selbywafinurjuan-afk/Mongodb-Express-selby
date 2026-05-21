@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= title %> — Kampus App</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="/" class="brand">KampusDB</a>
+  <div class="nav-links">
+    <a href="/matakuliah" class="<%= typeof title !== 'undefined' && title.toLowerCase().includes('mata') ? 'active' : '' %>">Mata Kuliah</a>
+    <a href="/mahasiswa"  class="<%= typeof title !== 'undefined' && title.toLowerCase().includes('mahasis') ? 'active' : '' %>">Mahasiswa</a>
+    <a href="/dosen"      class="<%= typeof title !== 'undefined' && title.toLowerCase().includes('dosen') ? 'active' : '' %>">Dosen</a>
+  </div>
+</nav>
+
+<main class="container">

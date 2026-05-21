@@ -1,0 +1,51 @@
+<%- include('../partials/header') %>
+
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Mata Kuliah</h1>
+    <p class="page-subtitle"><%= data.length %> mata kuliah terdaftar</p>
+  </div>
+  <a href="/matakuliah/create" class="btn btn-primary">+ Tambah</a>
+</div>
+
+<% if (success) { %>
+  <div class="alert alert-success"><%= success %></div>
+<% } %>
+
+<% if (data.length === 0) { %>
+  <div class="empty-state">
+    <div class="empty-icon">📭</div>
+    <p>Belum ada data mata kuliah.</p>
+    <a href="/matakuliah/create" class="btn btn-primary">Tambah Pertama</a>
+  </div>
+<% } else { %>
+  <div class="table-wrap">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nama Mata Kuliah</th>
+          <th>Pengajar</th>
+          <th>Aksi</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% data.forEach(mk => { %>
+        <tr>
+          <td><span class="badge">#<%= mk._id %></span></td>
+          <td><strong><%= mk.nama_mk %></strong></td>
+          <td><%= mk.pengajar %></td>
+          <td class="actions">
+            <a href="/matakuliah/<%= mk._id %>/edit" class="btn btn-sm btn-edit"> Edit</a>
+            <form action="/matakuliah/<%= mk._id %>?_method=DELETE" method="POST" style="display:inline">
+              <button type="submit" class="btn btn-sm btn-danger btn-delete"> Hapus</button>
+            </form>
+          </td>
+        </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+<% } %>
+
+<%- include('../partials/footer') %>
